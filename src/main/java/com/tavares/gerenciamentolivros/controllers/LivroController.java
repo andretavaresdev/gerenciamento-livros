@@ -32,13 +32,7 @@ public class LivroController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<LivroModels> atualizar(@PathVariable Long id, @RequestBody LivroModels livro){
-        LivroModels atualizado = service.atualizar(id, livro);
-        return ResponseEntity.ok(atualizado);
-    }
-
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id){
         service.deletar(id);

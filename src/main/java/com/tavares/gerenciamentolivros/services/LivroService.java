@@ -26,15 +26,6 @@ public class LivroService {
         return repository.findById(id);
     }
 
-    public LivroModels atualizar(Long id, LivroModels livroAtualizado){
-        return repository.findById(id).map(livro -> {
-            livro.setTitulo(livroAtualizado.getTitulo());
-            livro.setAutor(livroAtualizado.getAutor());
-            livro.setAnoPublicacao(livroAtualizado.getAnoPublicacao());
-            return repository.save(livro);
-        }).orElseThrow(() -> new RuntimeException("Livro não encontrado com o ID: " + id));
-    }
-
     public void deletar(Long id){
         repository.deleteById(id);
     }
